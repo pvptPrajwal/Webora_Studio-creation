@@ -1,5 +1,8 @@
 node_modules/
 dist/
+.webora-ui-backup/
+.webora-ui-v2-backup/
+.webora-ui-v3-backup/
 .env
 .env.*
 !.env.example
