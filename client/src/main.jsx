@@ -5,11 +5,12 @@ import { services, validateInquiry } from '../../shared/inquiries.js'
 import { Admin } from './Admin.jsx'
 import { api } from './api.js'
 import './style.css'
+import { SolutionCards, WorkExamples, TeamSection, ToolsTeaser, ToolsPage } from './AgencyV3.jsx'
 import brandLogo from './assets/webora-logo.webp'
 
 const email = 'weborastudio27@gmail.com'
 const instagram = 'https://www.instagram.com/webora.studio75/'
-const links = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/projects', 'Projects'], ['/contact', 'Contact']]
+const links = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/projects', 'Projects'], ['/tools', 'Tools'], ['/contact', 'Contact']]
 
 function Layout({ children }) {
   const { pathname } = useLocation()
@@ -36,7 +37,7 @@ function Layout({ children }) {
     <main id="main" tabIndex={-1}>{children}</main>
     <footer><div className="wrap footer-inner">
       <div><Link to="/" className="wordmark brand-logo" aria-label="Webora Studio home"><img src={brandLogo} alt="Webora Studio" width="1100" height="550" /></Link><p>Your idea, our technology</p></div>
-      {pathname !== '/admin' && <div className="agency-footer-links"><small>EXPLORE</small><Link to="/about">About</Link><Link to="/services">Services</Link><Link to="/projects">Projects</Link><Link to="/contact">Contact</Link></div>}<div className="agency-footer-contact"><a href={'mailto:' + email}>{email}</a><a href={instagram}>Instagram ↗</a><Link to="/admin">Admin</Link></div>
+      {pathname !== '/admin' && <div className="agency-footer-links"><small>EXPLORE</small><Link to="/about">About</Link><Link to="/services">Services</Link><Link to="/projects">Projects</Link><Link to="/tools">Tools</Link><Link to="/contact">Contact</Link></div>}<div className="agency-footer-contact"><a href={'mailto:' + email}>{email}</a><a href={instagram}>Instagram ↗</a><Link to="/admin">Admin</Link></div>
     </div></footer>
   </>
 }
@@ -61,7 +62,7 @@ const processSteps = [
   ['Launch','Review the finished site and discuss hosting, handover and future updates.']
 ]
 const faqs = [
-  ['How much does a website cost?', 'Pricing depends on the pages, features and integrations you need. Share your requirements so we can discuss a suitable quote before starting.'],
+  ['How much does a website or software project cost?', 'Pricing depends on the pages, features and integrations you need. Share your requirements so we can discuss a suitable quote before starting.'],
   ['Will my website work on mobile?', 'Responsive layouts are part of our approach. We review the experience on different screen sizes before launch.'],
   ['Can I review the website before launch?', 'Yes. We discuss the design direction and incorporate agreed feedback before the final handover.'],
   ['Do you offer hosting or future updates?', 'Tell us what you need. Hosting, domain setup, maintenance and ongoing changes can be discussed as part of your project scope.']
@@ -76,10 +77,10 @@ function AgencyProcess() {
   return <section className="wrap agency-section"><AgencyHeading label="THE PROCESS" title="From first conversation to launch.">A straightforward process, with clarity at every stage.</AgencyHeading><div className="agency-process">{processSteps.map(([title,description],i) => <article key={title}><span className="process-number">0{i+1}</span><h3>{title}</h3><p>{description}</p></article>)}</div></section>
 }
 function AgencyFAQ() {
-  return <section className="wrap agency-section agency-faq"><AgencyHeading label="GOOD TO KNOW" title="Questions before we start?">Here are a few things clients often want to know before building a website.</AgencyHeading><div className="faq-list">{faqs.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
+  return <section className="wrap agency-section agency-faq"><AgencyHeading label="GOOD TO KNOW" title="Questions before we start?">Here are a few things clients often want to know before starting a project.</AgencyHeading><div className="faq-list">{faqs.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
 }
 function AgencyCTA() {
-  return <section className="wrap agency-cta"><div><p className="eyebrow">LET'S BUILD SOMETHING</p><h2>Your next chapter starts online.</h2><p>Tell us what you have in mind. Let's discuss the right website for your goals.</p></div><Link className="button" to="/contact">Discuss your project <span aria-hidden="true">↗</span></Link></section>
+  return <section className="wrap agency-cta"><div><p className="eyebrow">LET'S BUILD SOMETHING</p><h2>Your next business solution starts here.</h2><p>Tell us what you have in mind. Let's discuss the right digital solution for your goals.</p></div><Link className="button" to="/contact">Discuss your project <span aria-hidden="true">↗</span></Link></section>
 }
 function AgencyFeatured() {
   return <section className="wrap agency-section"><div className="agency-section-top"><AgencyHeading label="SELECTED WORK" title="Ideas made real.">See a website project and explore our design concepts.</AgencyHeading><Link className="text-link" to="/projects">Explore projects ↗</Link></div><article className="featured-work"><div className="work-preview" aria-hidden="true"><div className="work-browser"><div className="work-bar"><i/><i/><i/><span>gayatrigold.com</span></div><div className="work-screen"><div className="work-kicker">GAYATRI GOLD</div><strong>Gold &amp; Silver<br/>Rate Display</strong><div className="work-rate"><span>24 CT</span><span>22 CT</span><span>999 SILVER</span></div><small>PROJECT CONCEPT PREVIEW</small></div></div></div><div className="work-description"><p className="eyebrow">JEWELLERY · WEB APPLICATION</p><h3>Gayatri Gold</h3><p>A jewellery website project featuring a gold and silver rate display. A practical example of bringing business information online.</p><a className="button secondary" href="https://gayatrigold.com" target="_blank" rel="noopener noreferrer">Visit website ↗</a></div></article></section>
@@ -87,19 +88,20 @@ function AgencyFeatured() {
 function Home() {
   return <>
     <section className="wrap hero agency-hero">
-      <div className="hero-copy"><p className="agency-pill"><span/> INDEPENDENT WEB DEVELOPMENT STUDIO</p><h1>Make your business <em>impossible to ignore.</em></h1><p>We build modern websites and web applications that help businesses show their work, earn customer confidence and turn visits into inquiries.</p><div className="actions"><Link className="button" to="/contact">Start a project <span aria-hidden="true">↗</span></Link><Link className="button secondary" to="/projects">Explore our work <span aria-hidden="true">→</span></Link></div><p className="hero-note">Business websites · Portfolios · Student projects</p></div>
+      <div className="hero-copy"><p className="agency-pill"><span/> SOFTWARE &amp; DIGITAL SOLUTIONS STUDIO</p><h1 className="v3-headline">Build smarter.<em>Grow digitally.</em></h1><p>We build websites, custom software and business automation tools that help businesses connect with customers, simplify operations and save time.</p><div className="actions"><Link className="button" to="/contact">Start a project <span aria-hidden="true">↗</span></Link><Link className="button secondary" to="/projects">Explore our work <span aria-hidden="true">→</span></Link></div><p className="hero-note">Websites · Custom software · Business automation</p></div>
       <div className="agency-visual" aria-hidden="true"><div className="visual-grid"/><div className="visual-glow"/><div className="visual-browser"><div className="visual-toolbar"><i/><i/><i/><span>webora / studio</span><b>✳</b></div><div className="visual-main"><img src={brandLogo} alt="" width="1100" height="550"/><div className="visual-line"/><div className="visual-line short"/><div className="visual-mini"><span>DESIGN</span><span>BUILD</span><span>LAUNCH</span></div></div></div><div className="floating-chip chip-top"><span>✦</span> Built for your brand</div><div className="floating-chip chip-bottom"><span>↗</span> Designed for every screen</div><div className="visual-caption">WEBORA STUDIO / DIGITAL EXPERIENCES</div></div>
     </section>
     <AgencyProof/>
-    <section className="wrap agency-section"><div className="agency-section-top"><AgencyHeading label="WHAT WE DO" title="The right website for your next step.">From a first online presence to a custom project, start with what your audience actually needs.</AgencyHeading><Link className="text-link" to="/services">All services ↗</Link></div><div className="grid home-grid agency-services">{[services[0],services[1],services[4]].filter(Boolean).map((service,i)=><article className="card" key={service.id}><span className="service-symbol" aria-hidden="true">{['◫','◇','⌘'][i]}</span><h3>{service.name}</h3><p>{service.description}</p><ContactLink service={service.id}>Discuss this service</ContactLink></article>)}</div></section>
-    <AgencyFeatured/><AgencyProcess/><AgencyFAQ/><AgencyCTA/>
+    <section className="wrap agency-section"><div className="agency-section-top"><AgencyHeading label="WHAT WE DO" title="Digital solutions for real business needs.">From your online presence to internal tools and repetitive workflows, we build around your requirements.</AgencyHeading><Link className="text-link" to="/services">All services ↗</Link></div><SolutionCards/></section>
+    <AgencyFeatured/><WorkExamples/><ToolsTeaser/><AgencyProcess/><TeamSection/><AgencyFAQ/><AgencyCTA/>
   </>
 }
 function About() {
-  return <><Intro title="Good websites start with good conversations.">Webora Studio helps businesses, creators and students bring their ideas online with thoughtful design and practical development.</Intro><AgencyProof/><section className="wrap agency-section split"><div><AgencyHeading label="WHO WE WORK WITH" title="Your goals shape the build."/><p>We help small businesses make it easier for customers to find them, individuals present their work, and students build final-year websites they can explain and demonstrate.</p><Link className="button" to="/contact">Tell us about your project ↗</Link></div><div className="card agency-about-card"><p className="eyebrow">OUR APPROACH</p><h2>Simple, useful, intentional.</h2><p>We start with your requirements instead of adding features you don't need. We discuss scope, review the design, and focus on a website that serves your audience.</p></div></section><AgencyProcess/><AgencyCTA/></>
+  return <><Intro title="A team that builds for real needs.">Webora Studio brings websites, custom software and business automation together to help businesses improve their digital presence and everyday operations.</Intro><AgencyProof/><section className="wrap agency-section split"><div><AgencyHeading label="OUR APPROACH" title="Start with the problem, not the technology."/><p>We discuss your goals and workflows, define a practical scope and review the solution with you before handover.</p><Link className="button" to="/contact">Tell us about your project ↗</Link></div><div className="card agency-about-card"><p className="eyebrow">WHAT WE VALUE</p><h2>Clear scope. Useful solutions.</h2><p>We focus on the features you actually need, with design feedback and testing built into the agreed process.</p></div></section><TeamSection/><AgencyProcess/><AgencyCTA/></>
 }
+
 function Services() {
-  return <><Intro title="Web solutions built around your goals.">Choose the service that fits your project, or tell us what you need so we can discuss the right approach.</Intro><section className="wrap agency-section grid service-grid agency-services" aria-label="Available services">{services.map((service,i)=><article className="card" key={service.id}><span className="service-symbol" aria-hidden="true">{['◫','◇','⌘','✳','↗'][i%5]}</span><h2>{service.name}</h2><p>{service.description}</p><ContactLink service={service.id}>Inquire about this service</ContactLink></article>)}</section><AgencyProcess/><AgencyFAQ/><AgencyCTA/></>
+  return <><Intro title="Websites, software & automation.">Choose a service or discuss a custom solution that fits your business.</Intro><section className="wrap agency-section" aria-label="Available services"><SolutionCards all/></section><ToolsTeaser/><AgencyProcess/><AgencyFAQ/><AgencyCTA/></>
 }
 
 const projects = [
@@ -110,8 +112,8 @@ const projects = [
 function Projects() {
   const [category, setCategory] = useState('All')
   return <>
-    <Intro title="Work that brings ideas online.">Explore a real website project and clearly labeled demo concepts for business, portfolio, and student websites.</Intro>
-    <AgencyFeatured/>
+    <Intro title="Work that brings ideas online.">Explore a website project, an independent automation project and clearly labeled solution concepts.</Intro>
+    <AgencyFeatured/><WorkExamples/>
     <section className="wrap section" aria-label="Project gallery">
       <div className="filters" role="group" aria-label="Filter projects">
         {['All', ...new Set(projects.map(project => project.category))].map(label => <button key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>{label}</button>)}
@@ -135,11 +137,12 @@ const fields = [
 function Contact() {
   const [params] = useSearchParams()
   const service = services.find(item => item.id === params.get('service'))?.id ?? ''
-  return <ContactForm key={service} service={service} />
+  const budget = (params.get('budget') || '').slice(0, 80)
+  return <ContactForm key={service + ':' + budget} service={service} initialBudget={budget} />
 }
 
-function ContactForm({ service }) {
-  const [values, setValues] = useState({ name: '', email: '', phone: '', service, budget: '', details: '' })
+function ContactForm({ service, initialBudget = '' }) {
+  const [values, setValues] = useState({ name: '', email: '', phone: '', service, budget: initialBudget, details: '' })
   const [errors, setErrors] = useState({})
   const [feedback, setFeedback] = useState({})
   const [pending, setPending] = useState(false)
@@ -170,7 +173,7 @@ function ContactForm({ service }) {
   return <>
     <Intro title="Tell us what you want to build.">Share your idea and requirements. We’ll discuss the scope and get back to you by email.</Intro>
     <section className="wrap section split contact">
-      <div className="agency-contact-info"><p className="eyebrow">START A CONVERSATION</p><h2>Get in touch</h2><p>Not sure where to begin? Tell us your business, what you want the website to do, and any ideas you already have.</p><div className="contact-method"><small>EMAIL</small><a href={'mailto:' + email}>{email}</a></div><div className="contact-method"><small>INSTAGRAM</small><a href={instagram}>Follow Webora Studio ↗</a></div><div className="contact-next"><h3>What happens next?</h3><p>We review your inquiry, clarify your requirements and discuss a suitable project scope and quote.</p></div></div>
+      <div className="agency-contact-info"><p className="eyebrow">START A CONVERSATION</p><h2>Get in touch</h2><p>Not sure where to begin? Tell us your business, what you want your solution to do, and any ideas you already have.</p><div className="contact-method"><small>EMAIL</small><a href={'mailto:' + email}>{email}</a></div><div className="contact-method"><small>INSTAGRAM</small><a href={instagram}>Follow Webora Studio ↗</a></div><div className="contact-next"><h3>What happens next?</h3><p>We review your inquiry, clarify your requirements and discuss a suitable project scope and quote.</p></div></div>
       <form className="card form-grid" aria-label="Project inquiry" onSubmit={submit} noValidate>
         {fields.map(([id, label, type, autoComplete, maxLength]) => {
           const props = { id, name: id, value: values[id], required: !['phone', 'budget'].includes(id), onChange: event => {
@@ -199,6 +202,7 @@ function App() {
     <Route path="/about" element={<About />} />
     <Route path="/services" element={<Services />} />
     <Route path="/projects" element={<Projects />} />
+    <Route path="/tools" element={<ToolsPage />} />
     <Route path="/contact" element={<Contact />} />
     <Route path="/admin" element={<Admin />} />
     <Route path="*" element={<Intro title="Page not found"><Link to="/">Return home</Link></Intro>} />

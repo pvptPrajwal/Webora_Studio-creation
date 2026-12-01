@@ -3,7 +3,11 @@ export const services = [
   { id: 'portfolio', name: 'Portfolio websites', description: 'Showcase your best work with a personal site built around the projects and skills you want to share.' },
   { id: 'commerce', name: 'E-commerce websites', description: 'Help customers browse your products and place orders with a focused storefront.' },
   { id: 'redesign', name: 'Website redesigns', description: 'Refresh your site’s look, organize its content, and improve the experience on smaller screens.' },
-  { id: 'student', name: 'Final-year project guidance', description: 'Plan, build, and understand your final-year project website with practical development guidance.' }
+  { id: 'student', name: 'Final-year project guidance', description: 'Plan, build, and understand your final-year project website with practical development guidance.' },
+  { id: 'software', name: 'Custom software', description: 'Build dashboards, inventory workflows and business management tools around your requirements.' },
+  { id: 'automation', name: 'Business automation', description: 'Reduce repetitive work with scheduled tasks, messaging workflows, Excel and email automation.' },
+  { id: 'analytics', name: 'Data & analytics', description: 'Organize business data, compare records and create dashboards or automated reports.' },
+  { id: 'integrations', name: 'API & integrations', description: 'Connect approved third-party APIs and systems, including payment or data integrations where suitable.' }
 ]
 export const statuses = ['new', 'contacted', 'closed']
 
