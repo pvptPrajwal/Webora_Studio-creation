@@ -1,0 +1,14 @@
+{
+  "name": "webora-studio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "admin:create": "npm run admin:create -w server"
+  },
+  "devDependencies": { "concurrently": "^9.1.2" }
+}
